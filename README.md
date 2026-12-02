@@ -4,7 +4,7 @@ My Advent of Code solutions for 2026
 This year I decided to do something different, and so each day is written in a different programming language that I know.
 
 Planned Languages:
-- [ ] Bash
+- [x] Bash
 - [ ] C
 - [ ] C#
 - [ ] C++
