@@ -8,44 +8,55 @@ const input = fs.readFileSync('./input.txt', 'utf8');
 // .....
 // .....
 // #...#`
-// const input = `.##..
-// .##.#
+// const input = `.#...
+// ....#
 // .....
-// #.##.
-// ..##.`
-// 30
-// const input = `#####
-// #####
-// #####
-// #####
-// #####`
+// #....
+// ...#.`
+// const input = `#.###
+// .##.#
+// ##.##
+// .#.#.
+// .##.#`
+// const input = `#######
+// #######
+// #######
+// #######
+// #######
+// #######
+// #######`
 
 const lines = input.split('\n');
 let boxes = 0;
 for (let y = 0; y < lines.length; y++) {
     for (let x = 0; x < lines[y].length; x++) {
         // search for the square
-        // yx   yk
+        //   [y,x]
+        //        [y+j,x+k]
         //
-        // jx   jk
+        // f
+        //       e
         const char_yx = lines[y][x];
         // find yx first
         if (char_yx === '#') {
-            for (let k = x + 1; k < lines[y].length; k++) {
-                const char_yk = lines[y][k];
-                // then find yk
-                if (char_yk === '#') {
-                    // that gives us a side length
-                    const sideLength = k - x;
+            for (let k = 1; (x + k) < lines[y].length; k++) {
+                for (let j = 0; (y + j) < lines[y].length; j++) {
 
-                    // if it doesn't flow past the last line
-                    const j = y + sideLength;
-                    if (j < lines.length) {
-                        // check if the other two corners are corners
-                        const char_jk = lines[j][k]
-                        const char_jx = lines[j][x];
-                        if (char_jk === '#' && char_jx === '#')
-                            boxes++;
+                    const char_jk = lines[y + j][x + k];
+                    if (char_jk === '#') {
+                        // that gives us a side delta of [j, k]
+                        const e_x = x + k - j;
+                        const e_y = y + j + k;
+
+                        const f_x = x - j;
+                        const f_y = y + k;
+
+                        if (e_y >= 0 && e_y < lines.length && e_x >= 0 && e_x < lines[e_y].length && f_y >= 0 && f_y < lines.length && f_x >= 0 && f_x < lines[f_y].length) {
+                            const char_e = lines[e_y][e_x];
+                            const char_f = lines[f_y][f_x];
+                            if (char_e === '#' && char_f === '#')
+                                boxes++;
+                        }
                     }
                 }
             }
