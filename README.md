@@ -10,7 +10,7 @@ Planned Languages:
 - [ ] C++
 - [ ] Excel
 - [ ] Java
-- [ ] JavaScript
+- [x] JavaScript
 - [ ] Lean 4
 - [ ] Python 3
 - [ ] Rust
