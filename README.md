@@ -8,7 +8,7 @@ Planned Languages:
 - [ ] C
 - [ ] C#
 - [ ] C++
-- [ ] Excel
+- [x] Excel
 - [ ] Java
 - [x] JavaScript
 - [ ] Lean 4
