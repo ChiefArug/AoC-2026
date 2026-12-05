@@ -11,7 +11,7 @@ Planned Languages:
 - [x] Excel
 - [ ] Java
 - [x] JavaScript
-- [ ] Lean 4
+- [x] Lean 4
 - [ ] Python 3
 - [ ] Rust
 - [x] Scratch 3

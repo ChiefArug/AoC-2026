@@ -1,5 +1,3 @@
-def input : String := "[9] [*9] [/2] [1->9] [oct] [bksp]"
-
 inductive Button where
   | append (v : Nat)
   | multiply (v : Nat)
@@ -22,28 +20,28 @@ def Button.toString := (match · with
 instance : ToString Button where toString := Button.toString
 instance : Inhabited Button where default := Button.append 10
 
-def Button.eval (this : Button) (value : String) := match this with
-  | append (v) => if value.all "0" then s!"{v}" else s!"{value}{v}"
-  | multiply (v : Nat) => s!"{v*value.toNat!}"
-  | divide (v : Nat) => s!"{value.toNat!/v}"
-  | replace (a: Nat) (b: Nat) => value.replace a.repr b.repr
-  | octal => String.ofList (Nat.toDigits 8 value.toNat!)
+def Button.eval (this : Button) (value : Nat) := match this with
+  | append (v) => if value == 0 then v else value * 10 + v
+  | multiply (v : Nat) => v*value
+  | divide (v : Nat) => value/v
+  | replace (a: Nat) (b: Nat) => (value.repr.replace a.repr b.repr).toNat!
+  | octal => (String.ofList (Nat.toDigits 8 value)).toNat!
   | backspace =>
+    let value := value.repr
     let str := (value.slice value.startPos value.endPos.prev! (by simp))
-    if str.isEmpty then "0" else str.toString
+    if str.isEmpty then 0 else str.toNat!
   | noop => value
 
-
-def _removeDuplicates (sorted : List Nat) :=
-  match sorted with
-    | a :: b :: rest => if a == b then _removeDuplicates (a :: rest) else a :: _removeDuplicates (b :: rest)
-    | l => l
-
-def removeDuplicates (list : List Nat) :=
-  let sorted := list.mergeSort
-  _removeDuplicates sorted
+def fileStream (filename : System.FilePath) : IO IO.FS.Stream := do
+  let fileExists ← filename.pathExists
+  if not fileExists then
+    panic s!"File not found: {filename}"
+  else
+    let handle ← IO.FS.Handle.mk filename IO.FS.Mode.read
+    pure (IO.FS.Stream.ofHandle handle)
 
 def day5: IO Unit :=  do
+  let input : String ← (← fileStream "input.txt").getLine
 
   let buttons := input.split ' '
   let buttons := buttons.map (·.dropPrefix '[')
@@ -63,12 +61,27 @@ def day5: IO Unit :=  do
 
   let buttons := Button.noop :: buttons.toList
 
-  let firstRound := removeDuplicates (buttons.map λ button => (button.eval "0").toNat!)
-  let secondRound := removeDuplicates (firstRound.flatMap λ value => buttons.map λ button => (button.eval value.repr).toNat!)
-  let thirdRound := removeDuplicates (secondRound.flatMap λ value => buttons.map λ button => (button.eval value.repr).toNat!)
-  IO.println thirdRound.sum
+  let mut input: List (Fin 10000) := [0]
+  let mut out: Vector Bool 10000 := Vector.replicate 10000 false
 
+  while !input.isEmpty do
+    for e in input do
+      out := out.set e true
+    input := List.reduceOption (input.flatMap λ value => buttons.map λ button =>
+      let n: Nat := button.eval value
+      if h : n < 10000 then
+        if out[n] then none
+        else some (Fin.mk n h)
+      else none
+    )
+
+
+  let sum := (out.mapIdx λ i e => if e then some i else none).toList.reduceOption.sum
+
+  -- out := out.mergeSort
+  -- IO.println out
+  IO.println sum
 
 def main : IO Unit := day5
 
-#time #eval day5
+--#time #eval day5
