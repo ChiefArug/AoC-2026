@@ -5,7 +5,7 @@ This year I decided to do something different, and so each day is written in a d
 
 Planned Languages:
 - [x] Bash
-- [ ] C
+- [x] C
 - [ ] C#
 - [ ] C++
 - [x] Excel
