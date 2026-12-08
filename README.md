@@ -12,7 +12,7 @@ Planned Languages:
 - [ ] Java
 - [x] JavaScript
 - [x] Lean 4
-- [ ] Python 3
+- [x] Python 3
 - [ ] Rust
 - [x] Scratch 3
 - [ ] TypeScript
