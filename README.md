@@ -7,7 +7,7 @@ Planned Languages:
 - [x] Bash
 - [x] C
 - [ ] C#
-- [ ] C++
+- [x] C++
 - [x] Excel
 - [ ] Java
 - [x] JavaScript
